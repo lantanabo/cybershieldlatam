@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://cybershieldlatam.com/sitemap.xml
