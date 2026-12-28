@@ -35,3 +35,18 @@ document.addEventListener("click", (e) => {
   document.addEventListener("click", (e) => { if (!menu.contains(e.target)) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && menu.open) { close(); menu.querySelector("summary").focus(); } });
 })();
+// Incluye las explicaciones desplegables al imprimir y restaura después el estado elegido.
+(() => {
+  let openedForPrint = [], printActive = false;
+  addEventListener("beforeprint", () => {
+    if (printActive) return;
+    printActive = true;
+    openedForPrint = [...document.querySelectorAll("details[data-print-expand]:not([open])")];
+    for (const detail of openedForPrint) detail.open = true;
+  });
+  addEventListener("afterprint", () => {
+    for (const detail of openedForPrint) detail.open = false;
+    openedForPrint = [];
+    printActive = false;
+  });
+})();
